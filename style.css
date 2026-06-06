@@ -1,0 +1,249 @@
+/* Configurações Gerais e Paleta de Verdes Suaves */
+:root {
+    --green-dark: #2d4a43;
+    --green-medium: #608074;
+    --green-light: #a3b899;
+    --green-bg: #f4f7f5;
+    --white: #ffffff;
+    --text-color: #333d39;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Remove o flash azul ao tocar no celular */
+}
+
+body {
+    background-color: var(--green-bg);
+    color: var(--text-color);
+    padding: 15px; /* Reduzido para aproveitar mais a tela do celular */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-bottom: 2px solid var(--green-light);
+}
+
+header h1 {
+    color: var(--green-dark);
+    font-size: 1.8rem; /* Tamanho confortável para telas menores */
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--green-medium);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Layout Principal (Padrão: Computador em duas colunas) */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Seções (Cards de formulário e lista) */
+section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--green-medium);
+}
+
+section h2 {
+    color: var(--green-dark);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Formulários */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--green-dark);
+}
+
+/* Inputs maiores para facilitar o toque no celular */
+input, select {
+    width: 100%;
+    padding: 12px; /* Maior área de clique */
+    border: 1px solid #ccd5ae;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: #fafbfc;
+    appearance: none; /* Remove estilos padrões de alguns sistemas mobile */
+    -webkit-appearance: none;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--green-medium);
+    box-shadow: 0 0 5px rgba(96, 128, 116, 0.3);
+}
+
+/* Botões */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px; /* Botão alto, fácil de clicar com o polegar */
+    background-color: var(--green-medium);
+    color: white;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.btn-submit:hover, .btn-submit:active {
+    background-color: var(--green-dark);
+}
+
+/* Filtro e Lista */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.btn-secondary {
+    padding: 0 20px;
+    background-color: var(--green-light);
+    color: var(--green-dark);
+}
+
+.appointments-list {
+    list-style: none;
+}
+
+/* Itens da lista transformados em blocos fáceis de ler no mobile */
+.appointment-item {
+    background-color: var(--green-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 5px solid var(--green-medium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.appointment-info {
+    flex: 1;
+}
+
+.appointment-info h4 {
+    color: var(--green-dark);
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+
+.appointment-info p {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* Botão de desmarcar otimizado para mobile */
+.btn-delete {
+    background-color: #e63946;
+    color: white;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-delete:hover, .btn-delete:active {
+    background-color: #c32f3a;
+}
+
+.empty-msg {
+    color: #888;
+    text-align: center;
+    font-style: italic;
+    padding: 25px;
+}
+
+.rodape {
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 30px;
+    border-top: 1px solid var(--green-light);
+    color: var(--green-medium);
+    font-size: 0.9rem;
+}
+
+.rodape a {
+    color: var(--green-dark);
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   ADAPTAÇÕES ESPECÍFICAS PARA MOBILE (Telas de até 768px de largura)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    /* Muda o layout de duas colunas para apenas uma coluna */
+    .content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    /* No celular, os dados do cliente e o botão de deletar ficam um embaixo do outro se faltar espaço */
+    .appointment-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-delete {
+        width: 100%; /* Botão ocupa toda a largura no mobile para facilitar o clique */
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
